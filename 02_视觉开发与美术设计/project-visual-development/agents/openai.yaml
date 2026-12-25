@@ -1,0 +1,7 @@
+interface:
+  display_name: "项目视觉设计"
+  short_description: "把剧本事实发展成统一、可批准、可交给LIRA执行的视觉系统"
+  default_prompt: "使用 $project-visual-development 将剧本资产拆解结果发展为项目视觉方案、视觉规则和LIRA资产任务单，并全部以Markdown输出。"
+
+policy:
+  allow_implicit_invocation: true

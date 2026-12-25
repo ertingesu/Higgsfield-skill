@@ -1,0 +1,7 @@
+interface:
+  display_name: "完整剧本资产拆解"
+  short_description: "把完整剧本拆成可追踪、可复用、可审核的生产资产系统"
+  default_prompt: "使用 $script-asset-breakdown 分析完整剧本，以Markdown输出资产清单、状态生命周期、视觉设计任务单、连续性依赖和缺口报告。"
+
+policy:
+  allow_implicit_invocation: true
