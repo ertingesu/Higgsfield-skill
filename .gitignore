@@ -1,0 +1,32 @@
+# 本机工具、缓存与临时文件
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+.pytest_cache/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.swp
+~$*
+*.log
+
+# 认证信息及本机配置
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+*.local.json
+
+# 只发布技能库，排除本机制作项目记录与生成产物
+production/
+项目选择.md
+renders/
+outputs/
+03_全局分镜/db/ledger/*.json
+!03_全局分镜/db/ledger/_global.json
