@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>镜场 · 三维导演分镜与首帧灰模</title>
+<link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<header>
+ <div class="brand"><svg width="33" height="33" viewBox="0 0 36 36" fill="none"><rect x="1" y="1" width="34" height="34" rx="9" fill="currentColor"/><g stroke="#17191d" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M8 14V9h6m8 0h6v5M8 22v5h6m8 0h6v-5"/><path d="M15 13.5v9l7-4.5Z" fill="#17191d"/></g></svg>镜场</div>
+ <span class="divider"></span>
+ <button data-act="project" class="project" title="项目管理"><i data-icon="film"></i><strong id="title"></strong><i data-icon="down"></i></button>
+ <span class="save-state" id="saveState"></span>
+ <div class="spacer"></div>
+ <button class="icon" id="undo" data-act="undo" title="撤销 Ctrl+Z"><i data-icon="undo"></i></button>
+ <button class="icon" id="redo" data-act="redo" title="重做 Ctrl+Shift+Z"><i data-icon="redo"></i></button>
+ <span class="divider"></span>
+ <button class="icon" data-act="help" title="使用帮助"><i data-icon="help"></i></button>
+ <button class="outline" data-act="script"><i data-icon="script"></i>导入剧本</button>
+ <button class="primary" data-act="export"><i data-icon="download"></i>导出灰模</button>
+</header>
+<main>
+ <aside class="sidebar">
+   <section class="sceneBox"><div class="heading">场景 <span class="count" id="sceneCount"></span><div class="spacer"></div><button class="icon" data-act="addScene" title="新建场景"><i data-icon="plus"></i></button></div>
+   <div id="scenes" class="scroll"></div>
+   </section>
+   <section class="itemBox"><div class="heading">场景元素<span id="itemCount" class="count"></span><div class="spacer"></div><button class="icon" data-act="addItem" title="添加人物或道具"><i data-icon="plus"></i></button></div>
+    <div class="scroll" id="items"></div>
+   </section>
+   <button class="sceneEdit" data-act="sceneSettings"><i data-icon="settings"></i>场景设置<span class="spacer"></span><i data-icon="right"></i></button>
+ </aside>
+ <article id="workspace">
+   <div id="tools">
+    <div class="switch"><button data-act="camera" id="camTab"><i data-icon="camera"></i>机位画面</button><button id="planTab" data-act="plan"><i data-icon="plan"></i>俯视布置</button></div>
+    <div class="spacer"></div>
+    <label class="ratio"><i data-icon="aspect"></i><select id="aspect" title="项目画幅"></select><i data-icon="down"></i></label>
+    <span class="divider"></span>
+    <button id="grid" data-act="grid" class="icon" title="三分构图线 G"><i data-icon="grid"></i></button>
+    <button id="clay" data-act="clay" class="icon" title="灰模预览"><i data-icon="cube"></i></button>
+    <button id="empty" data-act="empty" class="icon" title="空场预览，隐藏所有人物"><i data-icon="person"></i></button>
+    <button id="expand" data-act="expand" class="icon" title="放大工作区 F"><i data-icon="expand"></i></button>
+   </div>
+   <div id="monitor">
+    <div id="frame"><canvas id="surface"></canvas><div id="guides" hidden></div><div id="markers"></div></div>
+    <div id="inset" hidden><canvas id="live"></canvas><span id="liveTitle"></span></div>
+    <div id="loading">正在搭建三维布景…</div>
+   </div>
+   <div id="info"><span id="shotNo"></span><b id="lensRead"></b><span id="previewMode"></span><div class="spacer"></div><span id="hint"></span></div>
+   <div id="filmstrip">
+    <div class="heading">分镜 <span class="count" id="shotCount"></span><div class="spacer"></div>
+    <button class="icon" data-act="prev" title="上一镜 ←"><i data-icon="left"></i></button><button class="icon" data-act="next" title="下一镜 →"><i data-icon="right"></i></button>
+    <span class="divider"></span><button data-act="addShot" class="textBtn"><i data-icon="plus"></i>添加机位</button></div>
+    <div id="shots" class="scroll"></div>
+   </div>
+ </article>
+ <aside id="inspector" class="scroll"></aside>
+</main>
+<dialog id="dialog"><div class="modal-header"><h2></h2><div class="spacer"></div><button data-act="close" class="icon" title="关闭"><i data-icon="x"></i></button></div><div id="content"></div><div id="actions"></div></dialog>
+<input type="file" id="openFile" accept=".json" hidden><input type="file" id="textFile" accept=".txt,.md,text/plain" hidden>
+<div id="toast" role="status" hidden></div>
+<script>
+window.addEventListener('error',e=>{const l=document.querySelector('#loading');if(l&&!l.hidden){l.textContent='启动未完成，请用支持 WebGL 的 Chrome 或 Edge 打开完整目录中的 index.html。 '+(e.message||'')}})
+</script>
+<script src="vendor/three.min.js"></script>
+<script src="script.js"></script><script src="model.js"></script>
+<script src="demo.js"></script>
+<script src="props.js"></script><script src="actors.js"></script>
+<script src="set.js"></script><script src="renderer.js"></script>
+<script src="archive.js"></script><script src="icons.js"></script>
+<script src="studio.js"></script><script src="controls.js"></script><script src="dialogs.js"></script>
+</body></html>

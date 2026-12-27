@@ -34,15 +34,9 @@ description: 将完整电影、短剧或多集剧本解析为可追踪的场景�
 
 本技能是上游分析与路由器，不是全流程替代品。涉及下游工作时读取 [references/skill-routing.md](references/skill-routing.md)，只输出相应技能真正需要的事实包；如果用户同时要求继续制作，再调用唯一对应技能。所有视觉资产先交给`project-visual-development`完成设计定义，再由该技能向LIRA签发正式任务单。
 
-当`project-production-hub`正在管理项目时：
+## 在 Higgsfield × 镜场中使用
 
-- 从中枢指定的当前剧本版本和`S01`阶段记录读取输入；
-- 把结果写入`01_剧本资产拆解/`及中枢指定的项目圣经种子文件；
-- 用稳定ID保持场景、资产、状态和交接可追溯；
-- 完成QA后返回`HUB_STAGE_RETURN`，建议中枢把`S01`设为`READY_FOR_REVIEW`；
-- 不自行把阶段设为`APPROVED`，也不自行推进`S02`。
-
-特别注意：`cinedance`、`higgsfield-seedance-prompt`、`seedance-clean` 和 `Prompt-builder` 存在明显重叠及规则冲突，不得把它们同时混写进一条视频提示词。默认以 `cinedance` 作为最终 Seedance 提示词执行器，其余只在用户明确指定其格式时使用。
+读取项目选定的剧本和原资产记录。现有主号沿用到镜场、参考图和状态变化；同一人换装保留主号，换图只更新采用版本。资产状态与每镜临时姿态分开。逐镜的动作相位、道具位置和门开合由导演在同一镜场项目里维护。镜号、视频任务号和软件图位都不能替代资产 ID。
 
 ## 来源权威与未知项
 
@@ -163,7 +157,7 @@ voice_channel
 - `PERFORMANCE_HANDOFF`：表演、声音或行为问题。
 - `BLOCKING_HANDOFF`：空间位置、轴线、接触与行动路径问题。
 - `SHOT_HANDOFF`：需要导演/分镜决定的摄影与剪辑问题。
-- `VIDEO_HANDOFF`：已批准资产进入单镜头视频提示词阶段时的调用清单。
+- `VIDEO_HANDOFF`：按任务时点排列的逐镜正式首帧和可见资产。
 
 交接包的字段、所有者和优先级见 [references/skill-routing.md](references/skill-routing.md)。一个任务只能有一个明确负责人；不要让多个技能重复改写同一层结果。
 
@@ -171,35 +165,11 @@ voice_channel
 
 压力测试需求必须来自剧本真实使用场景，而不是通用摆拍。至少识别资产将经历的：极端角度、全身/近景、多人同框、遮挡、跑跳打斗、持物接触、湿身/伤势、表情极值、强逆光、复杂背景、VFX接触和状态转换。
 
-本技能只输出测试对象、剧本依据、测试场景和可见通过标准。视觉压力测试需求先进入`VISUAL_DESIGN_REQUEST`，由`project-visual-development`绑定批准设计后生成LIRA任务单；测试图提示词与修复提示词由`lira-image-prompts`负责。站位压力测试图交给`tig-blocking-map`；动态镜头测试交给`cinedance`。
+本技能只输出测试对象、剧本依据、测试场景和可见通过标准。视觉压力测试需求先进入`VISUAL_DESIGN_REQUEST`，由`project-visual-development`绑定批准设计后生成LIRA任务单；测试图提示词与修复提示词由`lira-image-prompts`负责。空间与接触测试交给导演和`jingchang-previs`；动态镜头测试交给`cinedance`。
 
 ### 9. 质量审计
 
-交付前按 [references/qa-checklist.md](references/qa-checklist.md) 检查，并按 [references/output-schemas.md](references/output-schemas.md) 建立Markdown文档。默认所有文字、表格、登记表、任务单和日志均输出为`.md`；大型项目按集数或资产类别拆成多个Markdown文件，不默认生成XLSX、CSV或JSON。只有用户明确指定其他格式时才例外。
-
-## 输出格式
-
-- 每一种登记表使用独立`.md`文件；
-- 表格使用CommonMark/GFM Markdown表格；
-- 长表按集、场或资产类别拆分，并保留相同字段；
-- 每个文档包含项目ID、来源版本、文档版本、状态和更新时间；
-- 图片、音频、视频保留真实媒体格式，在Markdown登记页中使用相对路径链接；
-- `.md`是项目事实和规则的权威记录，媒体文件不能替代其审批与版本信息。
-
-由`project-production-hub`调用时，额外返回：
-
-```text
-HUB_STAGE_RETURN
-stage: S01
-producer: script-asset-breakdown
-input_script_version
-files_written
-stable_ids_created
-blockers
-qa_status
-recommended_stage_status: READY_FOR_REVIEW | BLOCKED
-next_handoff: VISUAL_DESIGN_REQUEST
-```
+用 [检查表](references/qa-checklist.md) 和 [字段定义](references/output-schemas.md) 复核。V3 主流程将现有登记、状态和交接记录作为内部依据，按需合在一起。完整拆解时覆盖下列字段，避免为每张表另交一份文件。用户单独需要登记表时按要求输出，未指定格式可用 Markdown，保留项目与来源版本、证据、状态、更新时间和实际媒体路径。
 
 ## 资产版本规则
 
@@ -225,7 +195,7 @@ AUD-CHAR-001-VOICE-02
 
 瞬间动作、一次性微表情和不改变外观连续性的短暂效果通常只记为 `prompt_modifier_only`。
 
-## 最低交付集
+## 内部覆盖与单独拆解的交付范围
 
 完整 `DISCOVERY` 至少包含：
 

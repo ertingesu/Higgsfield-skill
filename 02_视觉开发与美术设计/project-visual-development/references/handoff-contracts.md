@@ -1,24 +1,8 @@
 # 上下游交接
 
-## 调度中枢：project-production-hub
+## 在 V3 交接设计
 
-中枢是流程、文件、审批与版本的唯一管理者，不是视觉创作者。它提供当前阶段、输入版本、指定输出路径和审批状态；本技能返回`HUB_STAGE_RETURN`，由中枢决定登记为`READY_FOR_REVIEW`或`BLOCKED`。
-
-```text
-HUB_STAGE_RETURN
-stage: S02 | S04
-producer: project-visual-development
-input_versions
-files_written
-approved_inputs_used
-proposals_waiting_for_approval
-blockers
-qa_status
-recommended_stage_status
-next_handoff
-```
-
-中枢不得把`PROPOSED_DESIGN`自动改成`APPROVED_DESIGN`，本技能也不得直接修改`项目状态.md`或推进阶段。
+统一入口维护阶段和版本，视觉技能依据实际采用的设计和素材调用 LIRA。设计建议、用户确认、自动采用必须可区分。
 
 ## 上游：script-asset-breakdown
 
@@ -64,13 +48,11 @@ LIRA提出的模型限制可以形成`DESIGN_FEASIBILITY_FEEDBACK`。视觉设�
 
 角色设计只提供身份、身体轮廓、服装、妆发和视觉状态。表演技能提供行为与声音。两者不得互相覆盖：视觉设计不根据情绪随意换脸、换体型或换服装；表演技能不重设计造型。
 
-## tig-blocking-map
+## 导演、镜场和 CINEDANCE
 
-视觉设计提供批准地点帧、人物/道具尺寸和固定地标。Blocking技能决定当前画面的站位、朝向和轨迹。站位图中的临时关系不得成为地点永久结构。
+视觉设计提供地点、人物、道具、状态及固定地标。导演在同一镜场项目排戏、定机位与切入画面。单镜临时站位不回写地点结构。另需站位说明时查 `tig-blocking-map`。
 
-## cinedance
-
-视觉设计只提供当前镜头所需的批准规则、资产状态和视觉连续性。CINEDANCE负责第一帧、镜头位置、光学、运镜、动作时序、物理、逐镜头灯光和最终提示词。
+04 由 LIRA 按本镜首帧灰模和实际参考写图片编辑词。05 由 CINEDANCE 按任务时码调用各镜正式首帧，写镜内动作、运镜、声音和切镜，沿用导演定稿。
 
 ## tig-scene-engine
 

@@ -31,12 +31,11 @@ description: 将完整剧本资产拆解结果、项目圣经事实和参考资�
 
 详细交接边界见 [references/handoff-contracts.md](references/handoff-contracts.md)。
 
-当`project-production-hub`正在管理项目时：
+## 在 Higgsfield × 镜场中使用
 
-- `S02`只完成视觉方向探索与项目视觉系统，并等待视觉方向审批；
-- `S04`读取批准的粗镜头资产需求，完成单资产设计、`LIRA_ASSET_BRIEF`和项目圣经V1候选；
-- 输出写入`03_项目视觉设计/`及中枢指定的项目圣经候选文件；
-- 完成QA后返回`HUB_STAGE_RETURN`，但不自行批准、冻结版本或推进阶段。
+02 先由美术根据剧本、风格快照和现有资产设计所需外观。按原资产 ID 与镜场同一地点布局关联。已有场景图时还原可见结构，推定尺寸和未见背面单列。新场景从同源布局选视角，场景图描述保留门窗、家具、通道与主光。角色和会移动的剧情道具与固定布景分开。识别色仅供预演，不能作为服装设计。
+
+对缺失造型、场景视角和关键道具，把已采用的设计交给 LIRA 编写资产图提示词。外部选图到位后匹配实际视角核对，定镜时新露出的部分按需补图。只需提示词时可写有依据的准备稿，未见图的项目注明待核。
 
 ## 输入权威
 
@@ -198,7 +197,7 @@ TBD_OR_CONFLICT
 
 批准后的资产设计转成一项资产一张`LIRA_ASSET_BRIEF`。LIRA负责选择图片模型、编写提示词和后续编辑，不得让LIRA重新决定已经批准的视觉设计。
 
-项目级视觉规则以`VISUAL_BIBLE_CANDIDATE`交给项目圣经负责人；镜头级应用要求交给`cinedance`；精确人物位置交给`tig-blocking-map`；表演与声音交给`acting-skill`和`tig-acting-task`。
+项目级视觉规则以`VISUAL_BIBLE_CANDIDATE`交给项目圣经负责人；镜头级应用要求交给`cinedance`；空间和动作要求交给导演与`jingchang-previs`；表演与声音交给`acting-skill`和`tig-acting-task`。
 
 输出结构见 [references/output-schemas.md](references/output-schemas.md)。
 
@@ -206,32 +205,9 @@ TBD_OR_CONFLICT
 
 交付前使用 [references/qa-checklist.md](references/qa-checklist.md)。若关键设计仍为`TBD`，可以完成概念方案，但不得输出`READY_FOR_LIRA`。
 
-## 输出格式
+## 制作记录和交付
 
-默认所有视觉方案、规则卡、资产设计定义、审批表、修改记录和LIRA任务单均输出为`.md`：
-
-- 每个主题或资产使用独立Markdown文件；
-- 表格使用CommonMark/GFM Markdown表格；
-- 方案图、参考图和生成图保留PNG/JPG等真实格式，并通过相对路径嵌入或链接；
-- 大型多集项目按世界、阵营、资产类别或集数拆分，不默认生成XLSX、CSV或JSON；
-- 每份文档记录项目ID、输入版本、文档版本、审批状态和更新时间；
-- 只有用户明确要求其他格式时才另行导出。
-
-由`project-production-hub`调用时，额外返回：
-
-```text
-HUB_STAGE_RETURN
-stage: S02 | S04
-producer: project-visual-development
-input_versions
-files_written
-approved_inputs_used
-proposals_waiting_for_approval
-blockers
-qa_status
-recommended_stage_status: READY_FOR_REVIEW | BLOCKED
-next_handoff: ROUGH_SHOT_REQUEST | LIRA_ASSET_BRIEF
-```
+沿用项目内的有效设计、规则与决定。下列字段用于内部复核，可合并保存。用户单独要求视觉方案或任务单时，按指定范围输出，可用 Markdown 并附来源、版本、采用状态及实际媒体路径。
 
 ## LIRA就绪规则
 
@@ -246,13 +222,13 @@ next_handoff: ROUGH_SHOT_REQUEST | LIRA_ASSET_BRIEF
 
 未满足时使用：
 
-- `CONCEPT_EXPLORATION`：允许LIRA制作方向测试图，但不得进入正式资产库；
+- `CONCEPT_EXPLORATION`：允许LIRA写方向测试图提示词，但不得进入正式资产库；
 - `NEEDS_CREATIVE_DECISION`：视觉设计尚未决定；
 - `BLOCKED_BY_TBD`：来源冲突或关键事实缺失。
 
-## 最低交付集
+## 设计覆盖范围
 
-完整`SYSTEM_DESIGN`至少输出：
+完整`SYSTEM_DESIGN`覆盖：
 
 1. `VISUAL_DESIGN_SUMMARY`
 2. `SOURCE_AND_LOCK_REGISTER`

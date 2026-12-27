@@ -59,7 +59,7 @@
 - [ ] 项目圣经输出明确区分 `SCRIPT_FACT`、`BIBLE_CANDIDATE`、`CREATIVE_DECISION_REQUIRED` 和 `CONFLICT_OR_UNKNOWN`。
 - [ ] 没有同时调用或混合多个相互冲突的 Seedance 提示词技能。
 
-## Markdown输出
+## 另行要求 Markdown 文档时
 
 - [ ] 所有文字、表格、登记表、任务单和日志均为`.md`。
 - [ ] 每份文档包含项目ID、来源版本、文档版本、状态和更新时间。
