@@ -1,0 +1,4 @@
+interface:
+  display_name: "镜场 · 三维导演分镜"
+  short_description: "用可编辑三维布景排戏与取景，逐镜导出保留人物识别色的首帧灰模"
+  default_prompt: "用 $jingchang-previs 按剧本和已有场景布置机位，查看取景后逐镜导出首帧灰模。"

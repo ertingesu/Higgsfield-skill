@@ -1,0 +1,436 @@
+{
+  "version": 1,
+  "name": "停笔",
+  "aspect": "16:9",
+  "scenes": [
+    {
+      "id": "E01-C01",
+      "assetId": "LOC-001",
+      "type": "empty",
+      "time": "day",
+      "name": "办公室",
+      "text": "林夏进办公室，把协议放在周远桌上。林夏：“你看完再签。”周远一直在写字。她离开，门锁响过，周远写完最后一笔，停笔，抬眼望向门口。",
+      "w": 7.6,
+      "d": 6.6,
+      "items": [
+        {
+          "id": "lin",
+          "kind": "actor",
+          "name": "林夏",
+          "x": 0,
+          "y": 0,
+          "z": 0.646,
+          "rot": 180,
+          "scale": 1,
+          "hidden": false,
+          "variant": 0,
+          "pose": "stand",
+          "assetId": "CHAR-001",
+          "color": "#D45345"
+        },
+        {
+          "id": "zhou",
+          "kind": "actor",
+          "name": "周远",
+          "x": 0,
+          "y": 0,
+          "z": -0.61,
+          "rot": 0,
+          "scale": 1,
+          "hidden": false,
+          "variant": 1,
+          "pose": "write",
+          "assetId": "CHAR-002",
+          "color": "#3478C9"
+        },
+        {
+          "id": "contract",
+          "kind": "agreement",
+          "name": "协议",
+          "x": 0.175,
+          "y": 0.75,
+          "z": 0.18,
+          "rot": 180,
+          "scale": 1,
+          "hidden": false,
+          "variant": 0,
+          "pose": "stand",
+          "assetId": "PROP-001"
+        },
+        {
+          "id": "page",
+          "kind": "sheet",
+          "name": "书写纸",
+          "x": -0.113,
+          "y": 0.75,
+          "z": -0.18,
+          "rot": 0,
+          "scale": 1,
+          "hidden": false,
+          "variant": 0,
+          "pose": "stand",
+          "assetId": "PROP-002"
+        },
+        {
+          "id": "nib",
+          "kind": "pen",
+          "name": "钢笔",
+          "x": -0.113,
+          "y": 0.751,
+          "z": -0.15,
+          "rot": 0,
+          "scale": 1,
+          "hidden": false,
+          "variant": 0,
+          "pose": "stand",
+          "heldBy": "zhou",
+          "assetId": "PROP-003"
+        },
+        {
+          "id": "desk",
+          "kind": "deskBare",
+          "name": "办公桌",
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "rot": 180,
+          "scale": 1,
+          "hidden": false,
+          "variant": 0,
+          "pose": "stand"
+        },
+        {
+          "id": "seat",
+          "kind": "chair",
+          "name": "周远的椅子",
+          "x": 0,
+          "y": 0,
+          "z": -0.61,
+          "rot": 0,
+          "scale": 1,
+          "hidden": false,
+          "variant": 0,
+          "pose": "stand"
+        },
+        {
+          "id": "entry",
+          "kind": "door",
+          "name": "门",
+          "x": 1.65,
+          "y": 0,
+          "z": 2.45,
+          "rot": 180,
+          "scale": 1,
+          "hidden": false,
+          "variant": 0,
+          "pose": "stand",
+          "width": 1.35,
+          "openAngle": 95
+        },
+        {
+          "id": "north",
+          "kind": "window",
+          "name": "北窗",
+          "x": 0,
+          "y": 0,
+          "z": -2.45,
+          "rot": 0,
+          "scale": 1,
+          "hidden": false,
+          "variant": 0,
+          "pose": "stand",
+          "width": 3.6
+        },
+        {
+          "id": "nw",
+          "kind": "wall",
+          "name": "墙 nw",
+          "x": -2.6,
+          "y": 0,
+          "z": -2.45,
+          "rot": 0,
+          "scale": 1,
+          "hidden": false,
+          "variant": 0,
+          "pose": "stand",
+          "width": 1.6
+        },
+        {
+          "id": "ne",
+          "kind": "wall",
+          "name": "墙 ne",
+          "x": 2.6,
+          "y": 0,
+          "z": -2.45,
+          "rot": 0,
+          "scale": 1,
+          "hidden": false,
+          "variant": 0,
+          "pose": "stand",
+          "width": 1.6
+        },
+        {
+          "id": "sw",
+          "kind": "wall",
+          "name": "墙 sw",
+          "x": -1.2125,
+          "y": 0,
+          "z": 2.45,
+          "rot": 180,
+          "scale": 1,
+          "hidden": false,
+          "variant": 0,
+          "pose": "stand",
+          "width": 4.375
+        },
+        {
+          "id": "se",
+          "kind": "wall",
+          "name": "墙 se",
+          "x": 2.8625,
+          "y": 0,
+          "z": 2.45,
+          "rot": 180,
+          "scale": 1,
+          "hidden": false,
+          "variant": 0,
+          "pose": "stand",
+          "width": 1.075
+        },
+        {
+          "id": "east",
+          "kind": "wall",
+          "name": "墙 east",
+          "x": 3.4,
+          "y": 0,
+          "z": 0,
+          "rot": -90,
+          "scale": 1,
+          "hidden": false,
+          "variant": 0,
+          "pose": "stand",
+          "width": 4.9
+        },
+        {
+          "id": "west",
+          "kind": "wall",
+          "name": "墙 west",
+          "x": -3.4,
+          "y": 0,
+          "z": 0,
+          "rot": 90,
+          "scale": 1,
+          "hidden": false,
+          "variant": 0,
+          "pose": "stand",
+          "width": 4.9
+        }
+      ],
+      "shots": [
+        {
+          "id": "cam01",
+          "shotId": "01",
+          "duration": 3,
+          "name": "门槛外的停顿",
+          "kind": "wide",
+          "lens": 23,
+          "pos": [
+            -3.29,
+            1.57,
+            0.62
+          ],
+          "to": [
+            0.35,
+            1.04,
+            0.73
+          ],
+          "roll": 0,
+          "subject": 0,
+          "desc": "林夏右手拿着协议。周远低头写字。",
+          "blocking": {
+            "lin": {
+              "x": 1.53,
+              "z": 2.49,
+              "rot": -147,
+              "pose": "carry"
+            },
+            "contract": {
+              "heldBy": "lin"
+            }
+          }
+        },
+        {
+          "id": "cam02",
+          "shotId": "02",
+          "duration": 4,
+          "name": "右脚刚跨进门",
+          "kind": "side",
+          "lens": 36,
+          "pos": [
+            -2.14,
+            1.13,
+            1.23
+          ],
+          "to": [
+            1.47,
+            0.9,
+            2.27
+          ],
+          "roll": 0,
+          "subject": 0,
+          "desc": "从跨门那一步接上，跟到桌边。",
+          "blocking": {
+            "lin": {
+              "x": 1.46,
+              "z": 2.29,
+              "rot": -140,
+              "pose": "stride"
+            },
+            "contract": {
+              "heldBy": "lin"
+            }
+          }
+        },
+        {
+          "id": "cam03",
+          "shotId": "03",
+          "duration": 2,
+          "name": "纸边悬空",
+          "kind": "detail",
+          "lens": 52,
+          "pos": [
+            -0.465,
+            0.831,
+            0.389
+          ],
+          "to": [
+            0.17,
+            0.803,
+            0.195
+          ],
+          "roll": 0,
+          "subject": 0,
+          "desc": "右手捏协议，纸边仍然离开桌面。",
+          "blocking": {
+            "lin": {
+              "pose": "place"
+            },
+            "contract": {
+              "heldBy": "lin"
+            }
+          }
+        },
+        {
+          "id": "cam04",
+          "shotId": "04",
+          "duration": 3,
+          "name": "开口之前",
+          "kind": "ots",
+          "lens": 66,
+          "pos": [
+            -0.32,
+            1.369,
+            -1.22
+          ],
+          "to": [
+            0.03,
+            1.49,
+            0.62
+          ],
+          "roll": 0,
+          "subject": 0,
+          "desc": "越周远肩看向林夏。她还没开口，笔声持续。",
+          "blocking": {
+            "lin": {
+              "lookDown": 15
+            }
+          }
+        },
+        {
+          "id": "cam05",
+          "shotId": "05",
+          "duration": 4,
+          "name": "已经转向门",
+          "kind": "wide",
+          "lens": 24,
+          "pos": [
+            -3.25,
+            1.45,
+            0.74
+          ],
+          "to": [
+            0.34,
+            1.02,
+            0.68
+          ],
+          "roll": 0,
+          "subject": 0,
+          "desc": "协议留在桌南侧。她空手面朝开着的门。",
+          "blocking": {
+            "lin": {
+              "rot": 39
+            }
+          }
+        },
+        {
+          "id": "cam06",
+          "shotId": "06",
+          "duration": 2,
+          "name": "笔尖还在纸上",
+          "kind": "detail",
+          "lens": 52,
+          "pos": [
+            -0.304,
+            0.993,
+            0.15
+          ],
+          "to": [
+            -0.139,
+            0.789,
+            -0.178
+          ],
+          "roll": 0,
+          "subject": 1,
+          "desc": "画外门锁响后，周远写完最后一笔才停。",
+          "blocking": {
+            "lin": {
+              "hidden": true
+            },
+            "entry": {
+              "openAngle": 3
+            }
+          }
+        },
+        {
+          "id": "cam07",
+          "shotId": "07",
+          "duration": 2,
+          "name": "尚未抬眼",
+          "kind": "close",
+          "lens": 60,
+          "pos": [
+            -0.38,
+            1.11,
+            0.51
+          ],
+          "to": [
+            0,
+            1.267,
+            -0.48
+          ],
+          "roll": 0,
+          "subject": 1,
+          "desc": "笔已停住，低眼切入，目光先抬。",
+          "blocking": {
+            "lin": {
+              "hidden": true
+            },
+            "entry": {
+              "openAngle": 0
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

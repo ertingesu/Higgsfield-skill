@@ -75,7 +75,7 @@ state_change_behavior
 - 美术设计可决定的建筑与材质；
 - 逐镜头站位和构图。
 
-最后一项交给`tig-blocking-map`与CINEDANCE。未在剧本或批准设计中建立的喷泉、墓碑、门等固定元素不得为了构图而加入。
+最后一项交给导演与`jingchang-previs`。未在剧本或批准设计中建立的喷泉、墓碑、门等固定元素不得为了构图而加入。
 
 ## 8. 道具与图文系统
 
@@ -93,7 +93,7 @@ state_change_behavior
 - 背景密度与色块；
 - 队形和等级标识。
 
-具体人物站位与队形几何交给`tig-blocking-map`。
+具体人物站位与队形几何交给导演与`jingchang-previs`。
 
 ## 10. VFX系统
 

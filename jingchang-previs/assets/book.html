@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';img-src 'self' file:;style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title><!--name--> · 镜场提示词手册</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f2;color:#17323c;font:16px/1.65 "Segoe UI","Microsoft YaHei",sans-serif}
+header{background:#142f37;color:white}main,header>div,nav{margin:auto;width:min(1040px,93%)}header>div{padding:25px 0 18px}
+b{font-size:13px;letter-spacing:.11em;color:#98d7c0}h1{margin:0;font-size:28px;overflow-wrap:anywhere}header small{color:#d7e6e2}
+aside{background:#142f37;position:sticky;top:0;z-index:1}nav{display:flex;gap:7px;padding-top:6px}nav button{color:#f0f5f3;background:transparent;border-radius:8px 8px 0 0;font-size:15px}
+nav button[aria-pressed="true"]{background:#f2f5f2;color:#126154}
+article{margin:20px 0;background:white;border-radius:12px;padding:22px 26px;border:1px solid #d7dfda}
+h2{font-size:20px;line-height:1.35;margin:0;overflow-wrap:anywhere}button{line-height:1.5;font-family:inherit;font-weight:600;font-size:14px;border:0;background:#09665d;color:white;cursor:pointer;border-radius:6px;padding:10px 16px;flex-shrink:0}
+button:hover{background:#28545a}button:focus-visible{outline:3px solid #efae6c}.copy{display:flex;align-items:center;gap:12px;justify-content:space-between}
+small{display:block;color:#466569;overflow-wrap:anywhere;margin-top:8px}.prompt{display:flex;align-items:flex-start;border-top:1px solid #d7dfda;padding-top:17px;gap:24px;margin-top:15px}
+p{white-space:pre-wrap;overflow-wrap:anywhere;min-width:0;margin:0}.image{width:40%;max-width:386px;flex-shrink:0}img{display:block;width:100%;border-radius:5px;max-height:425px;background:#243e42;object-fit:contain}
+footer{color:#4b6564;padding:0 0 24px;font-size:13px}
+@media(max-width:710px){.prompt{flex-direction:column;gap:12px}.image{width:100%;max-width:none}button{padding:8px;font-size:13px}nav button{padding:10px 5px;flex:1;font-size:13px}article{padding:16px}h2{font-size:17px}}
+@media print{section[hidden]{display:block}aside,button{display:none}article{break-inside:avoid}body,header{background:white;color:black}}
+</style>
+</head>
+<body><header><div><b>HIGGSFIELD　×　镜场</b><h1><!--name--></h1><small>提示词手册　·　配图说明留在正文外。灰模用于制作首帧，视频任务使用外部选定的正式图。</small></div></header>
+<aside><nav><!--tabs--></nav></aside><main><!--cards--><footer>将手册和 PNG 放在同一文件夹。点击灰模看原图。时码表达剪辑意图，外部软件的参考图需要另行指定。</footer></main>
+<script>
+const tabs=[...document.querySelectorAll('nav button')],sections=[...document.querySelectorAll('section')];
+function select(i){tabs.forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));sections.forEach((s,k)=>s.hidden=i!==k);window.scrollTo(0,0)}
+tabs.forEach((b,i)=>b.onclick=()=>select(i));select(0);
+for(const button of document.querySelectorAll('article button')){
+ button.onclick=async()=>{
+  const p=button.closest('article').querySelector('p');
+  try{await navigator.clipboard.writeText(p.textContent);button.textContent='已复制'}
+  catch{
+   const range=document.createRange();range.selectNodeContents(p);const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);
+   let ok=false;try{ok=document.execCommand('copy')}catch{}
+   button.textContent=ok?'已复制':'请手动复制已选正文';
+  }
+  setTimeout(()=>button.textContent='复制提示词',2200)
+ };
+}
+</script></body></html>

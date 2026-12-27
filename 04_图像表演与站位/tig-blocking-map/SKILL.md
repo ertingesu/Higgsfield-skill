@@ -1,9 +1,11 @@
 ---
 name: tig-blocking-map
-description: Tigran's project-agnostic method for giving Seedance / Higgsfield character DISPOSITION via a color-coded outline schematic — a "staging reference" (blocking map). Use WHENEVER a user attaches a frame/still and asks for a blocking map / staging reference, whenever a video prompt needs precise multi-character staging (who is where, facing which way), whenever characters jump seats or swap places between shot sizes, or on the words "blocking map," "staging reference," "diagram," "@staging_," "@map_," "position map." Figures are ALWAYS bound to letters A, B, C, D... in PROMPT TEXT ONLY — no letters are drawn on the map. The map is GEOMETRY ONLY — it must never bleed style, colors, wardrobe, or location into the shot.
+description: 根据明确请求补充独立站位说明或外部站位图提示词。镜场已提供的三维调度和首帧灰模不需要重复制作站位图。
 ---
 
 # TIG BLOCKING MAP v2 — staging reference as character disposition (any project)
+
+在 Higgsfield × 镜场中只按要求补充。已有镜场项目时读取确认的实际位置、轴线、接触和轨迹，用原镜号说明。下方字母、平台图位和线稿约定仅用于用户单独请求的外部示意图，不能改写镜场 ID 或首帧构图，也不自动生成平台标签。
 
 A **staging reference** is a deliberately schematic, color-coded OUTLINE drawing fed to the video model alongside the real location and character references. It tells the model WHO IS WHERE — nothing else. It is built to carry maximum geometry with minimum style mass, because style bleed from the map into the shot is the method's known enemy.
 

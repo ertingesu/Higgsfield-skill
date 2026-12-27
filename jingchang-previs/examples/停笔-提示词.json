@@ -1,0 +1,136 @@
+{
+  "imageStyle": "Naturalistic cinema still, soft contrast, muted colors.",
+  "videoStyle": "Naturalistic drama, soft contrast, restrained performances, clean cuts.",
+  "assets": [
+    {
+      "id": "CHAR-001",
+      "name": "林夏",
+      "usage": "定妆参考 · 全身与袖口",
+      "prompt": "Lin Xia, a Chinese woman in her early thirties with an oval face and black hair in a low bun. Tailored beige blazer, ivory blouse, charcoal trousers, black flats. Full length, three-quarter view, both hands relaxed and visible. Plain warm-gray backdrop, soft daylight."
+    },
+    {
+      "id": "CHAR-002",
+      "name": "周远",
+      "usage": "定妆参考 · 面部与执笔手",
+      "prompt": "Zhou Yuan, a Chinese man in his late thirties with short side-parted black hair, a square jaw and straight brows. Dark navy shirt, buttoned cuffs, charcoal trousers. Three-quarter view to mid-thigh, both hands visible, calm expression, plain gray backdrop, soft daylight."
+    },
+    {
+      "id": "LOC-001",
+      "name": "办公室",
+      "usage": "日景 · 对照镜场西侧观察视角",
+      "prompt": "An empty office viewed from the west wall facing east. A north window on the left lights a central walnut desk with its chair on the north side. An open door sits near the far end of the south wall on the right. Clear walkway, bare desktop, warm plaster walls."
+    },
+    {
+      "id": "PROP-001",
+      "name": "协议",
+      "usage": "协议 A · 右上角银夹",
+      "prompt": "One ivory A4 agreement held together by a small silver clip at the upper right. Fine gray lines of print, crisp edges, slight paper thickness. Isolated on a neutral surface, three-quarter view, no hands."
+    },
+    {
+      "id": "PROP-002",
+      "name": "书写纸",
+      "usage": "纸 B · 有线、无夹",
+      "prompt": "One loose white sheet with fine pale blue ruling and a short line of black handwriting near the top. Flat, unclipped, seen from slightly above on a neutral surface. No hands or pen."
+    },
+    {
+      "id": "PROP-003",
+      "name": "钢笔",
+      "usage": "笔尖和握持处清楚",
+      "prompt": "One uncapped matte black fountain pen with a narrow silver band and an exposed silver nib. Side view on a neutral background, entire grip in focus, no hands, cap or paper."
+    }
+  ],
+  "frames": {
+    "E01-C01/01": {
+      "refs": [
+        "LOC-001",
+        "CHAR-001",
+        "CHAR-002",
+        "PROP-001",
+        "PROP-002",
+        "PROP-003"
+      ],
+      "image": "Match the gray frame's wide two-shot exactly. Restore the office finishes and north-window light. Replace the red figure outside the open doorway with Lin Xia in beige, one clipped agreement in her right hand. Replace the blue figure with Zhou Yuan in navy, seated with his gaze down, a black pen in his right hand touching a ruled sheet. Preserve the clear aisle. Remove all proxy colors.",
+      "action": "Open wide. Lin Xia pauses outside the open door, agreement in her right hand. Zhou Yuan keeps writing without looking up. Cut as her right foot crosses the threshold."
+    },
+    "E01-C01/02": {
+      "refs": [
+        "LOC-001",
+        "CHAR-001",
+        "PROP-001"
+      ],
+      "image": "Preserve the side view and full stride in the gray frame. Restore the red figure as Lin Xia in her beige blazer and black flats. Her right foot is just across the threshold, left foot behind. One clipped agreement rests in her right hand. Keep the door open and match the office materials and daylight. Retain the exact crop and natural colors. Lin is the only person visible.",
+      "action": "Hard cut to the side view on that step. Track Lin to the desk. She lowers the document until it hovers just above the wood."
+    },
+    "E01-C01/03": {
+      "refs": [
+        "LOC-001",
+        "CHAR-001",
+        "PROP-001"
+      ],
+      "image": "Match the low close-up, desk edge and finger positions in the gray frame. Replace only the red hand and sleeve area with Lin Xia's right hand, natural skin and beige cuff. She still grips one ivory agreement with a silver clip. Preserve a thin visible gap between its bottom edge and the dark walnut desktop. Match the window light. Only one hand and one document are visible.",
+      "action": "Cut close on her right hand. The paper touches down with a soft tap. Her fingers release it and withdraw."
+    },
+    "E01-C01/04": {
+      "refs": [
+        "LOC-001",
+        "CHAR-001",
+        "CHAR-002"
+      ],
+      "image": "Keep the gray frame's over-the-shoulder crop. Restore the blue foreground as Zhou Yuan's navy shoulder and the red figure as Lin Xia in beige. Her lips are closed, eyes on Zhou, face sharp. The desk is below frame. Preserve the office daylight, natural skin and shoulder overlap. Remove all proxy colors.",
+      "action": "Cut over Zhou's shoulder. Lin says quietly in Mandarin, “你看完再签。” She waits a beat and turns toward the door. The pen keeps scratching."
+    },
+    "E01-C01/05": {
+      "refs": [
+        "LOC-001",
+        "CHAR-001",
+        "CHAR-002",
+        "PROP-001",
+        "PROP-002",
+        "PROP-003"
+      ],
+      "image": "Preserve the gray wide shot. Replace red with Lin Xia in beige, facing the open door, hands empty. Replace blue with Zhou Yuan in navy, looking down, black pen in his right hand on the ruled sheet. The clipped agreement lies separately on the south edge of the walnut desk. Match the office light. Remove all proxy colors.",
+      "action": "Open wide with the sound of writing already audible. Lin Xia faces the open door, hands empty. She walks out and pulls the door almost shut from outside. Leave a narrow gap. Zhou Yuan keeps writing. The agreement stays on the desk."
+    },
+    "E01-C01/06": {
+      "refs": [
+        "LOC-001",
+        "CHAR-002",
+        "PROP-002",
+        "PROP-003"
+      ],
+      "image": "Keep the gray insert's crop and pen angle. Restore the blue hand and cuff as Zhou Yuan's right hand with natural skin and a navy shirt cuff. The silver nib of his black pen touches a single ruled sheet mid-stroke. Match the walnut surface and window light. Keep the clipped agreement outside the frame.",
+      "action": "Hard cut to Zhou's right hand writing on a separate ruled sheet. The latch clicks once off screen. He finishes one short stroke. The pen stops and the scratching falls silent."
+    },
+    "E01-C01/07": {
+      "refs": [
+        "LOC-001",
+        "CHAR-002"
+      ],
+      "image": "Match the gray face close-up and head angle. Replace the blue figure with Zhou Yuan, short black hair, natural skin and navy collar. His head is slightly bowed, eyes still directed down. Match soft window light and the blurred office background. Keep his hands and pen out of frame.",
+      "action": "Cut close on Zhou's lowered gaze. His eyes lift first. His head follows toward the door. Hold his silent reaction in the room tone."
+    }
+  },
+  "tasks": [
+    {
+      "name": "交出协议",
+      "scene": "Daylight in a quiet office.",
+      "sound": "A pen scratches continuously beneath the scene.",
+      "shots": [
+        "E01-C01/01",
+        "E01-C01/02",
+        "E01-C01/03",
+        "E01-C01/04"
+      ]
+    },
+    {
+      "name": "门响以后",
+      "scene": "Daylight in a quiet office.",
+      "sound": "No dialogue.",
+      "shots": [
+        "E01-C01/05",
+        "E01-C01/06",
+        "E01-C01/07"
+      ]
+    }
+  ]
+}
